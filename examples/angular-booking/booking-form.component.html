@@ -1,0 +1,64 @@
+<form [formGroup]="bookingForm" (ngSubmit)="onSubmit()" novalidate>
+  <input
+    type="text"
+    name="_gotcha"
+    formControlName="_gotcha"
+    style="display: none"
+    tabindex="-1"
+    autocomplete="off"
+    aria-hidden="true"
+  />
+
+  <div>
+    <label for="booking-name">Full Name</label>
+    <input id="booking-name" type="text" formControlName="name" autocomplete="name" />
+    <small *ngIf="bookingForm.get('name')?.invalid && bookingForm.get('name')?.touched">
+      Enter your full name (at least 2 characters).
+    </small>
+  </div>
+
+  <div>
+    <label for="booking-email">Work Email</label>
+    <input id="booking-email" type="email" formControlName="email" autocomplete="email" />
+    <small *ngIf="bookingForm.get('email')?.invalid && bookingForm.get('email')?.touched">
+      Enter a valid email address.
+    </small>
+  </div>
+
+  <div>
+    <label for="booking-type">Consultation Topic</label>
+    <select id="booking-type" formControlName="consultation_type">
+      <option value="architecture_review">Architecture &amp; Technical Review</option>
+      <option value="product_demo">Live Product Walkthrough</option>
+      <option value="agency_onboarding">Agency &amp; Multi-Client Onboarding</option>
+    </select>
+  </div>
+
+  <div>
+    <label for="booking-date">Preferred Date</label>
+    <input id="booking-date" type="date" formControlName="preferred_date" />
+    <small *ngIf="bookingForm.get('preferred_date')?.invalid && bookingForm.get('preferred_date')?.touched">
+      Choose a preferred consultation date.
+    </small>
+  </div>
+
+  <div>
+    <label for="booking-notes">Project Context</label>
+    <textarea id="booking-notes" rows="4" formControlName="notes"></textarea>
+    <small *ngIf="bookingForm.get('notes')?.invalid && bookingForm.get('notes')?.touched">
+      Describe your goals in at least 10 characters.
+    </small>
+  </div>
+
+  <button type="submit" [disabled]="bookingForm.invalid || isSubmitting">
+    {{ isSubmitting ? 'Booking...' : 'Request Consultation' }}
+  </button>
+
+  <p *ngIf="submitted" role="status">
+    Consultation request received. We will confirm your slot via email.
+  </p>
+
+  <p *ngIf="errorMessage" role="alert">
+    {{ errorMessage }}
+  </p>
+</form>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Request a Quote | VeratekForm JavaScript Example</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+    .panel {
+      width: 100%;
+      max-width: 560px;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 32px;
+    }
+    h1 { margin: 0 0 8px; font-size: 1.5rem; }
+    .subtitle { margin: 0 0 24px; color: #475569; font-size: 0.95rem; }
+    .row { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+    .field { margin-bottom: 16px; }
+    label { display: block; margin-bottom: 6px; font-size: 0.875rem; font-weight: 600; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font: inherit;
+    }
+    button[type="submit"] {
+      width: 100%;
+      padding: 12px 16px;
+      border: 0;
+      border-radius: 10px;
+      background: #4f46e5;
+      color: #fff;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button[disabled] { opacity: 0.6; cursor: not-allowed; }
+    .status { margin-top: 14px; font-size: 0.9rem; font-weight: 600; min-height: 1.4em; }
+    .status.is-success { color: #047857; }
+    .status.is-error { color: #b91c1c; }
+  </style>
+</head>
+<body>
+  <main class="panel">
+    <h1>Request a Project Quote</h1>
+    <p class="subtitle">Vanilla JavaScript progressive enhancement using Fetch API and VeratekForm.</p>
+
+    <form
+      id="quote-form"
+      action="https://veratekform.com/f/YOUR_FORM_ID"
+      method="POST"
+      data-veratek-endpoint="https://veratekform.com/f/YOUR_FORM_ID"
+    >
+      <input
+        type="text"
+        name="_gotcha"
+        style="display: none"
+        tabindex="-1"
+        autocomplete="off"
+        aria-hidden="true"
+      />
+
+      <div class="row">
+        <div class="field">
+          <label for="q-name">Your Name</label>
+          <input id="q-name" type="text" name="name" required autocomplete="name" />
+        </div>
+        <div class="field">
+          <label for="q-company">Company</label>
+          <input id="q-company" type="text" name="company" autocomplete="organization" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="q-email">Work Email</label>
+        <input id="q-email" type="email" name="email" required autocomplete="email" />
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="q-service">Service Needed</label>
+          <select id="q-service" name="service_type" required>
+            <option value="">Select an option</option>
+            <option value="web_design">Web Design &amp; Frontend</option>
+            <option value="web_app">Full-Stack Web Application</option>
+            <option value="ecommerce">E-Commerce Storefront</option>
+            <option value="consulting">Technical Consulting</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="q-budget">Estimated Budget</label>
+          <select id="q-budget" name="budget_range" required>
+            <option value="">Select range</option>
+            <option value="2k_5k">2,000 - 5,000 EUR</option>
+            <option value="5k_15k">5,000 - 15,000 EUR</option>
+            <option value="15k_plus">15,000+ EUR</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="q-details">Project Scope &amp; Timeline</label>
+        <textarea
+          id="q-details"
+          name="message"
+          rows="4"
+          required
+          minlength="15"
+          placeholder="Describe goals, target launch window, and key requirements..."
+        ></textarea>
+      </div>
+
+      <button type="submit">Request Quote</button>
+      <p id="quote-status" class="status" role="status" aria-live="polite"></p>
+    </form>
+  </main>
+
+  <script type="module" src="./submit-quote.js"></script>
+</body>
+</html>
